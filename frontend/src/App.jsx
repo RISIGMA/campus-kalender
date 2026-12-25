@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import HomePage from './pages/HomePage';
 import EventDetailPage from './pages/EventDetailPage';
@@ -13,7 +13,7 @@ import AdminDashboardPage from './pages/AdminDashboardPage';
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col bg-slate-50">
+      <div className="min-h-screen flex flex-col bg-ivory-50 text-ink">
         <Navbar />
         <main className="flex-1">
           <Routes>
@@ -37,6 +37,33 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
+
+        <footer className="bg-[#f3efe8] text-[#18191c] border-t-2 border-[#6b0f1a]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
+            <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+              <span className="font-display text-xl text-[#3a050c] tracking-tight">
+                CampusEvent
+              </span>
+              <span className="text-stone-700 text-xs">
+                Sistem Kalender &amp; Manajemen Kegiatan Kampus
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[#18191c] font-semibold text-xs sm:text-sm">
+              <Link to="/" className="py-1 hover:text-[#6b0f1a] transition-colors">
+                Kalender
+              </Link>
+              <Link to="/tickets/lookup" className="py-1 hover:text-[#6b0f1a] transition-colors">
+                Cek Tiket
+              </Link>
+              <Link to="/penyelenggara/login" className="py-1 hover:text-[#6b0f1a] transition-colors">
+                Portal UKM
+              </Link>
+              <Link to="/admin/login" className="py-1 hover:text-[#6b0f1a] transition-colors">
+                Admin Dekanat
+              </Link>
+            </div>
+          </div>
+        </footer>
       </div>
     </BrowserRouter>
   );
